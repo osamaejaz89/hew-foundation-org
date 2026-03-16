@@ -11,12 +11,12 @@
     "start": "node server.js",
     "pm2:start": "pm2 start ecosystem.config.js --env production",
     "pm2:stop": "pm2 stop hew-foundation-web",
-    "pm2:restart": "pm2 restart hew-foundation-web --env production",
+    "pm2:restart": "pm2 restart ecosystem.config.js --env production",
     "pm2:delete": "pm2 delete hew-foundation-web",
     "pm2:logs": "pm2 logs hew-foundation-web",
     "pm2:monit": "pm2 monit",
-    "deploy": "npm run build && pm2 restart hew-foundation-web --env production",
-    "refresh": "npm run build && pm2 restart hew-foundation-web --env production"
+    "deploy": "npm run build && pm2 restart ecosystem.config.js --env production",
+    "refresh": "npm run build && pm2 restart ecosystem.config.js --env production"
   },
   "dependencies": {
     "@emotion/react": "^11.11.1",
