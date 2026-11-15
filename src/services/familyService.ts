@@ -231,4 +231,30 @@ export const familyService = {
     const response = await apiClient.get('/admin/families/analytics', { params });
     return response.data;
   },
+
+  getFamilyLinkRequests: async (params?: {
+    status?: string;
+    page?: number;
+    limit?: number;
+  }) => {
+    const response = await apiClient.get('/admin/families/link-requests', {
+      params: { status: 'pending', ...params },
+    });
+    return response.data;
+  },
+
+  approveFamilyLinkRequest: async (id: string) => {
+    const response = await apiClient.post(
+      `/admin/families/link-requests/${id}/approve`
+    );
+    return response.data;
+  },
+
+  rejectFamilyLinkRequest: async (id: string, reason?: string) => {
+    const response = await apiClient.post(
+      `/admin/families/link-requests/${id}/reject`,
+      { reason }
+    );
+    return response.data;
+  },
 }; 
