@@ -32,6 +32,7 @@ import AdminFamilies from "./pages/admin/Families";
 import AdminFamilyMembers from "./pages/admin/FamilyMembers";
 import AdminFamilyAnalytics from "./pages/admin/FamilyAnalytics";
 import AdminFamilySearch from "./pages/admin/FamilySearch";
+import AdminFamilyLinkRequests from "./pages/admin/FamilyLinkRequests";
 // import HomeUpdates from "./pages/admin/HomeUpdates";
 
 const queryClient = new QueryClient();
@@ -203,6 +204,14 @@ function App() {
           element: (
             <ProtectedRoute>
               <AdminFamilyMembers />
+            </ProtectedRoute>
+          ),
+        },
+        {
+          path: "/admin/family-link-requests",
+          element: (
+            <ProtectedRoute>
+              <AdminFamilyLinkRequests />
             </ProtectedRoute>
           ),
         },

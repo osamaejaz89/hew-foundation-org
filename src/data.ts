@@ -121,12 +121,18 @@ export const menu = [
           },
           {
             id: 4,
+            title: "Link Approvals",
+            url: "/admin/family-link-requests",
+            icon: "verifiedUser",
+          },
+          {
+            id: 5,
             title: "Family Analytics",
             url: "/admin/family-analytics",
             icon: "barChart",
           },
           {
-            id: 5,
+            id: 6,
             title: "Family Search",
             url: "/admin/family-search",
             icon: "search",
