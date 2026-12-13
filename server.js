@@ -35,7 +35,7 @@ app.use(express.static(path.join(__dirname, 'dist'), {
 }))
 
 // Handle client-side routing (SPA fallback). No-cache so deployments reflect immediately.
-app.get('*', (req, res) => {
+app.get('/{*path}', (req, res) => {
   res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate')
   res.sendFile(path.join(__dirname, 'dist', 'index.html'))
 })

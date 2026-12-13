@@ -66,7 +66,7 @@ const ReusableModal: React.FC<ModalProps> = ({
         </Typography>
         <Grid container spacing={isSmallScreen ? 2 : 3}>
           {fields.map((field) => (
-            <Grid item xs={12} sm={6} key={field.name}>
+            <Grid key={field.name} size={{ xs: 12, sm: 6 }}>
               {field.type === "checkbox" ? (
                 <FormControlLabel
                   control={

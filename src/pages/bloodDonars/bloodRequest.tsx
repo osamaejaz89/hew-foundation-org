@@ -49,7 +49,7 @@ export default function BloodRequest() {
               : "Request Rejected Successfully!"
           );
           setSelectedDonor(null); // Close modal
-          queryClient.invalidateQueries(["blood-requests/requests"]);
+          queryClient.invalidateQueries({ queryKey: [] });
         },
         onError: () => {
           toast.error(
@@ -98,7 +98,7 @@ export default function BloodRequest() {
       {/* Donor Cards Grid */}
       <Grid container spacing={3}>
         {bloodRequestsData.map((donor: BloodRequest) => (
-          <Grid item xs={12} sm={6} key={donor.id}>
+          <Grid key={donor.id} size={{ xs: 12, sm: 6 }}>
             <HorizontalCard
               donor={donor}
               onViewDetails={setSelectedDonor}
@@ -193,9 +193,9 @@ export default function BloodRequest() {
             sx={{ mr: 2, width: "40%" }}
             color="success"
             onClick={() => handleApproval(true)}
-            disabled={approveRejectMutation.isLoading}
+            disabled={approveRejectMutation.isPending}
           >
-            {approveRejectMutation.isLoading &&
+            {approveRejectMutation.isPending &&
             approveRejectMutation.variables?.isApproved
               ? "Approving..."
               : "Approve"}
@@ -205,9 +205,9 @@ export default function BloodRequest() {
             sx={{ ml: 2, width: "40%" }}
             color="error"
             onClick={() => handleApproval(false)}
-            disabled={approveRejectMutation.isLoading}
+            disabled={approveRejectMutation.isPending}
           >
-            {approveRejectMutation.isLoading &&
+            {approveRejectMutation.isPending &&
             !approveRejectMutation.variables?.isApproved
               ? "Rejecting..."
               : "Reject"}
@@ -281,9 +281,9 @@ export default function BloodRequest() {
 //           color="success"
 //           sx={{ mr: 2 }}
 //           onClick={() => handleApproval(true)}
-//           disabled={approveRejectMutation.isLoading}
+//           disabled={approveRejectMutation.isPending}
 //         >
-//           {approveRejectMutation.isLoading &&
+//           {approveRejectMutation.isPending &&
 //           approveRejectMutation.variables?.isApproved
 //             ? "Approving..."
 //             : "Approve"}
@@ -292,9 +292,9 @@ export default function BloodRequest() {
 //           variant="contained"
 //           color="error"
 //           onClick={() => handleApproval(false)}
-//           disabled={approveRejectMutation.isLoading}
+//           disabled={approveRejectMutation.isPending}
 //         >
-//           {approveRejectMutation.isLoading &&
+//           {approveRejectMutation.isPending &&
 //           !approveRejectMutation.variables?.isApproved
 //             ? "Rejecting..."
 //             : "Reject"}

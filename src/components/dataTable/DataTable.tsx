@@ -12,31 +12,40 @@ interface Props {
   loading?: boolean;
   getRowId?: (row: any) => string | number;
   onSearchChange?: (value: string) => void;
+  hideSearch?: boolean;
+  rowHeight?: number;
 }
 
 const DataTable = (props: Props) => {
   const [searchQuery, setSearchQuery] = useState("");
 
   // Filter rows based on search query
-  const filteredRows = props.rows.filter((row) =>
-    Object.values(row).some((value) =>
-      value?.toString().toLowerCase().includes(searchQuery.toLowerCase())
-    )
-  );
+  const filteredRows = props.hideSearch
+    ? props.rows
+    : props.rows.filter((row) =>
+        Object.values(row).some((value) =>
+          value?.toString().toLowerCase().includes(searchQuery.toLowerCase())
+        )
+      );
 
   return (
     <div className="data-table-container">
-      <div className="table-header">
-        <div className="search-box">
-          <SearchIcon className="search-icon" />
-          <input
-            type="text"
-            placeholder="Search..."
-            onChange={(e) => setSearchQuery(e.target.value)}
-            value={searchQuery}
-          />
+      {!props.hideSearch && (
+        <div className="table-header">
+          <div className="search-box">
+            <SearchIcon className="search-icon" />
+            <input
+              type="text"
+              placeholder="Search..."
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                props.onSearchChange?.(e.target.value);
+              }}
+              value={searchQuery}
+            />
+          </div>
         </div>
-      </div>
+      )}
 
       <DataGrid
         className="data-grid"
@@ -54,6 +63,7 @@ const DataTable = (props: Props) => {
         pageSizeOptions={[5, 10, 25]}
         loading={props.loading}
         autoHeight
+        rowHeight={props.rowHeight ?? 52}
         disableRowSelectionOnClick
         disableColumnFilter
         disableDensitySelector
@@ -67,7 +77,11 @@ const DataTable = (props: Props) => {
           },
           '& .MuiDataGrid-cell': {
             borderBottom: '1px solid #f0f0f0',
-            padding: '12px 16px',
+            padding: '8px 16px',
+            display: 'flex',
+            alignItems: 'center',
+            whiteSpace: 'normal',
+            lineHeight: 'normal',
           },
           '& .MuiDataGrid-columnHeaders': {
             backgroundColor: '#f8f9fa',

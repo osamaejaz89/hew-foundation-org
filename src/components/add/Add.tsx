@@ -4,6 +4,7 @@ import {
   Dialog,
   DialogActions,
   DialogContent,
+  DialogTitle,
   FormControlLabel,
   Grid,
   Radio,
@@ -29,6 +30,7 @@ const ReusableModal: React.FC<ModalProps> = ({
   onSubmit,
   initialData = {},
   fields,
+  title = "User details",
 }) => {
   const [formData, setFormData] = useState<Record<string, any>>(initialData);
 
@@ -58,10 +60,13 @@ const ReusableModal: React.FC<ModalProps> = ({
 
   return (
     <Dialog open={open} onClose={onClose} fullWidth maxWidth="sm">
+      <DialogTitle sx={{ px: 3, pt: 2.5, pb: 1, fontWeight: 700 }}>
+        {title}
+      </DialogTitle>
       <DialogContent dividers sx={{ px: 3, py: 2 }}>
         <Grid container spacing={isSmallScreen ? 2 : 3}>
           {fields.map((field) => (
-            <Grid item xs={12} sm={6} key={field.name}>
+            <Grid key={field.name} size={{ xs: 12, sm: 6 }}>
               {field.type === "checkbox" ? (
                 <FormControlLabel
                   control={

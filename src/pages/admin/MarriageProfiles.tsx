@@ -520,7 +520,7 @@ const AdminMarriageProfiles: React.FC = () => {
         <DialogContent sx={{ p: 3 }}>
           {selectedProfile && (
             <Grid container spacing={3}>
-              <Grid item xs={12} md={4}>
+              <Grid size={{ xs: 12, md: 4 }}>
                 <Box
                   sx={{
                     display: "flex",
@@ -549,7 +549,7 @@ const AdminMarriageProfiles: React.FC = () => {
                   />
                 </Box>
               </Grid>
-              <Grid item xs={12} md={8}>
+              <Grid size={{ xs: 12, md: 8 }}>
                 <Box sx={{ bgcolor: "#f8f9fa", p: 2, borderRadius: 1, mb: 2 }}>
                   <Typography
                     variant="subtitle1"
@@ -560,7 +560,7 @@ const AdminMarriageProfiles: React.FC = () => {
                     Personal Information
                   </Typography>
                   <Grid container spacing={1}>
-                    <Grid item xs={6}>
+                    <Grid size={6}>
                       <b>Date of Birth:</b>{" "}
                       {selectedProfile.dateOfBirth
                         ? new Date(
@@ -568,29 +568,29 @@ const AdminMarriageProfiles: React.FC = () => {
                           ).toLocaleDateString()
                         : "-"}
                     </Grid>
-                    <Grid item xs={6}>
+                    <Grid size={6}>
                       <b>Marital Status:</b> {selectedProfile.maritalStatus}
                     </Grid>
-                    <Grid item xs={6}>
+                    <Grid size={6}>
                       <b>Religion:</b> {selectedProfile.religion}
                     </Grid>
-                    <Grid item xs={6}>
+                    <Grid size={6}>
                       <b>Sect:</b> {selectedProfile.sect}
                     </Grid>
-                    <Grid item xs={6}>
+                    <Grid size={6}>
                       <b>Mother Tongue:</b> {selectedProfile.motherTongue}
                     </Grid>
-                    <Grid item xs={6}>
+                    <Grid size={6}>
                       <b>CNIC:</b> {selectedProfile.cnic}
                     </Grid>
-                    <Grid item xs={6}>
+                    <Grid size={6}>
                       <b>Physical Appearance:</b>{" "}
                       {selectedProfile.physicalAppearance}
                     </Grid>
-                    <Grid item xs={6}>
+                    <Grid size={6}>
                       <b>Height:</b> {selectedProfile.height}
                     </Grid>
-                    <Grid item xs={6}>
+                    <Grid size={6}>
                       <b>Weight:</b> {selectedProfile.weight}
                     </Grid>
                   </Grid>
@@ -605,16 +605,16 @@ const AdminMarriageProfiles: React.FC = () => {
                     Contact
                   </Typography>
                   <Grid container spacing={1}>
-                    <Grid item xs={6}>
+                    <Grid size={6}>
                       <b>Email:</b> {selectedProfile.email}
                     </Grid>
-                    <Grid item xs={6}>
+                    <Grid size={6}>
                       <b>Phone:</b> {selectedProfile.phone}
                     </Grid>
-                    <Grid item xs={6}>
+                    <Grid size={6}>
                       <b>City:</b> {selectedProfile.city}
                     </Grid>
-                    <Grid item xs={6}>
+                    <Grid size={6}>
                       <b>Country:</b> {selectedProfile.country}
                     </Grid>
                   </Grid>
@@ -629,13 +629,13 @@ const AdminMarriageProfiles: React.FC = () => {
                     Education & Career
                   </Typography>
                   <Grid container spacing={1}>
-                    <Grid item xs={6}>
+                    <Grid size={6}>
                       <b>Education:</b> {selectedProfile.education}
                     </Grid>
-                    <Grid item xs={6}>
+                    <Grid size={6}>
                       <b>Profession:</b> {selectedProfile.profession}
                     </Grid>
-                    <Grid item xs={6}>
+                    <Grid size={6}>
                       <b>Income:</b> {selectedProfile.income}
                     </Grid>
                   </Grid>
@@ -651,23 +651,23 @@ const AdminMarriageProfiles: React.FC = () => {
                   </Typography>
                   {selectedProfile.familyDetails ? (
                     <Grid container spacing={1}>
-                      <Grid item xs={6}>
+                      <Grid size={6}>
                         <b>Father Name:</b>{" "}
                         {selectedProfile.familyDetails.fatherName}
                       </Grid>
-                      <Grid item xs={6}>
+                      <Grid size={6}>
                         <b>Mother Name:</b>{" "}
                         {selectedProfile.familyDetails.motherName}
                       </Grid>
-                      <Grid item xs={6}>
+                      <Grid size={6}>
                         <b>Siblings:</b>{" "}
                         {selectedProfile.familyDetails.siblings}
                       </Grid>
-                      <Grid item xs={6}>
+                      <Grid size={6}>
                         <b>Family Status:</b>{" "}
                         {selectedProfile.familyDetails.familyStatus}
                       </Grid>
-                      <Grid item xs={6}>
+                      <Grid size={6}>
                         <b>Family Profession:</b>{" "}
                         {selectedProfile.familyDetails.familyProfession}
                       </Grid>
@@ -689,25 +689,25 @@ const AdminMarriageProfiles: React.FC = () => {
                   </Typography>
                   {selectedProfile.preferences ? (
                     <Grid container spacing={1}>
-                      <Grid item xs={6}>
+                      <Grid size={6}>
                         <b>Age Range:</b>{" "}
                         {selectedProfile.preferences.ageRange
                           ? `${selectedProfile.preferences.ageRange.min} - ${selectedProfile.preferences.ageRange.max}`
                           : "-"}
                       </Grid>
-                      <Grid item xs={6}>
+                      <Grid size={6}>
                         <b>Marital Status:</b>{" "}
                         {selectedProfile.preferences.maritalStatus?.join(", ")}
                       </Grid>
-                      <Grid item xs={6}>
+                      <Grid size={6}>
                         <b>Height Preference:</b>{" "}
                         {selectedProfile.preferences.heightPreference}
                       </Grid>
-                      <Grid item xs={6}>
+                      <Grid size={6}>
                         <b>City Preference:</b>{" "}
                         {selectedProfile.preferences.cityPreference}
                       </Grid>
-                      <Grid item xs={6}>
+                      <Grid size={6}>
                         <b>Religion Preference:</b>{" "}
                         {selectedProfile.preferences.religionPreference}
                       </Grid>

@@ -450,7 +450,7 @@ const AdminFamilySearch: React.FC = () => {
               Search Families
             </Typography>
             <Grid container spacing={2} alignItems="center">
-              <Grid item xs={12} md={8}>
+              <Grid size={{ xs: 12, md: 8 }}>
                 <TextField
                   fullWidth
                   placeholder="Search by family name, code, or description..."
@@ -471,7 +471,7 @@ const AdminFamilySearch: React.FC = () => {
                   }}
                 />
               </Grid>
-              <Grid item xs={12} md={4}>
+              <Grid size={{ xs: 12, md: 4 }}>
                 <Stack direction="row" spacing={1}>
                   <Button
                     variant="contained"
@@ -533,7 +533,7 @@ const AdminFamilySearch: React.FC = () => {
               Search Members
             </Typography>
             <Grid container spacing={2} alignItems="center">
-              <Grid item xs={12} md={4}>
+              <Grid size={{ xs: 12, md: 4 }}>
                 <TextField
                   fullWidth
                   placeholder="Search by name, occupation, or location..."
@@ -554,7 +554,7 @@ const AdminFamilySearch: React.FC = () => {
                   }}
                 />
               </Grid>
-              <Grid item xs={12} md={2}>
+              <Grid size={{ xs: 12, md: 2 }}>
                 <FormControl fullWidth>
                   <InputLabel>Gender</InputLabel>
                   <Select
@@ -574,7 +574,7 @@ const AdminFamilySearch: React.FC = () => {
                   </Select>
                 </FormControl>
               </Grid>
-              <Grid item xs={12} md={2}>
+              <Grid size={{ xs: 12, md: 2 }}>
                 <FormControl fullWidth>
                   <InputLabel>Relationship</InputLabel>
                   <Select
@@ -597,7 +597,7 @@ const AdminFamilySearch: React.FC = () => {
                   </Select>
                 </FormControl>
               </Grid>
-              <Grid item xs={12} md={2}>
+              <Grid size={{ xs: 12, md: 2 }}>
                 <FormControl fullWidth>
                   <InputLabel>Status</InputLabel>
                   <Select
@@ -617,7 +617,7 @@ const AdminFamilySearch: React.FC = () => {
                   </Select>
                 </FormControl>
               </Grid>
-              <Grid item xs={12} md={2}>
+              <Grid size={{ xs: 12, md: 2 }}>
                 <Stack direction="row" spacing={1}>
                   <Button
                     variant="contained"
@@ -695,7 +695,7 @@ const AdminFamilySearch: React.FC = () => {
               {"familyCode" in selectedItem ? (
                 // Family details
                 <Grid container spacing={3}>
-                  <Grid item xs={12} md={6}>
+                  <Grid size={{ xs: 12, md: 6 }}>
                     <Typography variant="subtitle2" color="text.secondary">
                       Family Code
                     </Typography>
@@ -703,7 +703,7 @@ const AdminFamilySearch: React.FC = () => {
                       {selectedItem.familyCode}
                     </Typography>
                   </Grid>
-                  <Grid item xs={12} md={6}>
+                  <Grid size={{ xs: 12, md: 6 }}>
                     <Typography variant="subtitle2" color="text.secondary">
                       Name
                     </Typography>
@@ -713,7 +713,7 @@ const AdminFamilySearch: React.FC = () => {
                         : ""}
                     </Typography>
                   </Grid>
-                  <Grid item xs={12}>
+                  <Grid size={12}>
                     <Typography variant="subtitle2" color="text.secondary">
                       Description
                     </Typography>
@@ -721,7 +721,7 @@ const AdminFamilySearch: React.FC = () => {
                       {(selectedItem as Family).description}
                     </Typography>
                   </Grid>
-                  <Grid item xs={12} md={6}>
+                  <Grid size={{ xs: 12, md: 6 }}>
                     <Typography variant="subtitle2" color="text.secondary">
                       Member Count
                     </Typography>
@@ -729,7 +729,7 @@ const AdminFamilySearch: React.FC = () => {
                       {(selectedItem as Family).memberCount || 0}
                     </Typography>
                   </Grid>
-                  <Grid item xs={12} md={6}>
+                  <Grid size={{ xs: 12, md: 6 }}>
                     <Typography variant="subtitle2" color="text.secondary">
                       Status
                     </Typography>
@@ -749,7 +749,7 @@ const AdminFamilySearch: React.FC = () => {
               ) : (
                 // Member details
                 <Grid container spacing={3}>
-                  <Grid item xs={12} md={4}>
+                  <Grid size={{ xs: 12, md: 4 }}>
                     <Box
                       display="flex"
                       flexDirection="column"
@@ -772,9 +772,9 @@ const AdminFamilySearch: React.FC = () => {
                       />
                     </Box>
                   </Grid>
-                  <Grid item xs={12} md={8}>
+                  <Grid size={{ xs: 12, md: 8 }}>
                     <Grid container spacing={2}>
-                      <Grid item xs={6}>
+                      <Grid size={6}>
                         <Typography variant="subtitle2" color="text.secondary">
                           Age
                         </Typography>
@@ -782,7 +782,7 @@ const AdminFamilySearch: React.FC = () => {
                           {getAge(selectedItem.dateOfBirth)} years
                         </Typography>
                       </Grid>
-                      <Grid item xs={6}>
+                      <Grid size={6}>
                         <Typography variant="subtitle2" color="text.secondary">
                           Gender
                         </Typography>
@@ -792,7 +792,7 @@ const AdminFamilySearch: React.FC = () => {
                           size="small"
                         />
                       </Grid>
-                      <Grid item xs={6}>
+                      <Grid size={6}>
                         <Typography variant="subtitle2" color="text.secondary">
                           Occupation
                         </Typography>
@@ -800,7 +800,7 @@ const AdminFamilySearch: React.FC = () => {
                           {selectedItem.occupation || "N/A"}
                         </Typography>
                       </Grid>
-                      <Grid item xs={6}>
+                      <Grid size={6}>
                         <Typography variant="subtitle2" color="text.secondary">
                           Location
                         </Typography>
@@ -808,7 +808,7 @@ const AdminFamilySearch: React.FC = () => {
                           {selectedItem.currentLocation || "N/A"}
                         </Typography>
                       </Grid>
-                      <Grid item xs={12}>
+                      <Grid size={12}>
                         <Typography variant="subtitle2" color="text.secondary">
                           Biography
                         </Typography>

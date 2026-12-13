@@ -231,7 +231,7 @@ const AdminScholarships: React.FC = () => {
 
       {/* Statistics Cards */}
       <Grid container spacing={3} sx={{ mb: 3 }}>
-        <Grid item xs={12} sm={6} md={3}>
+        <Grid size={{ xs: 12, sm: 6, md: 3 }}>
           <Card>
             <CardContent>
               <Typography color="textSecondary" gutterBottom>
@@ -241,7 +241,7 @@ const AdminScholarships: React.FC = () => {
             </CardContent>
           </Card>
         </Grid>
-        <Grid item xs={12} sm={6} md={3}>
+        <Grid size={{ xs: 12, sm: 6, md: 3 }}>
           <Card>
             <CardContent>
               <Typography color="textSecondary" gutterBottom>
@@ -253,7 +253,7 @@ const AdminScholarships: React.FC = () => {
             </CardContent>
           </Card>
         </Grid>
-        <Grid item xs={12} sm={6} md={3}>
+        <Grid size={{ xs: 12, sm: 6, md: 3 }}>
           <Card>
             <CardContent>
               <Typography color="textSecondary" gutterBottom>
@@ -265,7 +265,7 @@ const AdminScholarships: React.FC = () => {
             </CardContent>
           </Card>
         </Grid>
-        <Grid item xs={12} sm={6} md={3}>
+        <Grid size={{ xs: 12, sm: 6, md: 3 }}>
           <Card>
             <CardContent>
               <Typography color="textSecondary" gutterBottom>
@@ -426,11 +426,11 @@ const AdminScholarships: React.FC = () => {
               <Typography paragraph>{selectedScholarship.coverage}</Typography>
               
               <Grid container spacing={2} sx={{ mt: 1 }}>
-                <Grid item xs={12} sm={6}>
+                <Grid size={{ xs: 12, sm: 6 }}>
                   <Typography variant="subtitle1">Amount</Typography>
                   <Typography>{selectedScholarship.amount}</Typography>
                 </Grid>
-                <Grid item xs={12} sm={6}>
+                <Grid size={{ xs: 12, sm: 6 }}>
                   <Typography variant="subtitle1">Deadline</Typography>
                   <Typography>{formatDate(selectedScholarship.deadline)}</Typography>
                 </Grid>
@@ -449,12 +449,12 @@ const AdminScholarships: React.FC = () => {
               
               <Typography variant="subtitle1" gutterBottom>Additional Information</Typography>
               <Grid container spacing={2}>
-                <Grid item xs={12} sm={6}>
+                <Grid size={{ xs: 12, sm: 6 }}>
                   <Typography variant="body2">Duration: {selectedScholarship.metadata.duration}</Typography>
                   <Typography variant="body2">Renewable: {selectedScholarship.metadata.renewable ? 'Yes' : 'No'}</Typography>
                   <Typography variant="body2">Minimum GPA: {selectedScholarship.metadata.minimumGPA}</Typography>
                 </Grid>
-                <Grid item xs={12} sm={6}>
+                <Grid size={{ xs: 12, sm: 6 }}>
                   <Typography variant="body2">Priority Deadline: {formatDate(selectedScholarship.metadata.priorityDeadline)}</Typography>
                 </Grid>
               </Grid>
@@ -498,7 +498,7 @@ const AdminScholarships: React.FC = () => {
         <DialogTitle>{createDialogOpen ? 'Create Scholarship' : 'Edit Scholarship'}</DialogTitle>
         <DialogContent>
           <Grid container spacing={2} sx={{ mt: 1 }}>
-            <Grid item xs={12}>
+            <Grid size={12}>
               <TextField
                 fullWidth
                 label="Title"
@@ -506,7 +506,7 @@ const AdminScholarships: React.FC = () => {
                 onChange={(e) => setFormData({ ...formData, title: e.target.value })}
               />
             </Grid>
-            <Grid item xs={12}>
+            <Grid size={12}>
               <TextField
                 fullWidth
                 label="Description"
@@ -516,7 +516,7 @@ const AdminScholarships: React.FC = () => {
                 onChange={(e) => setFormData({ ...formData, description: e.target.value })}
               />
             </Grid>
-            <Grid item xs={12}>
+            <Grid size={12}>
               <TextField
                 fullWidth
                 label="Eligibility"
@@ -526,7 +526,7 @@ const AdminScholarships: React.FC = () => {
                 onChange={(e) => setFormData({ ...formData, eligibility: e.target.value })}
               />
             </Grid>
-            <Grid item xs={12}>
+            <Grid size={12}>
               <TextField
                 fullWidth
                 label="Coverage"
@@ -536,7 +536,7 @@ const AdminScholarships: React.FC = () => {
                 onChange={(e) => setFormData({ ...formData, coverage: e.target.value })}
               />
             </Grid>
-            <Grid item xs={12} sm={6}>
+            <Grid size={{ xs: 12, sm: 6 }}>
               <TextField
                 fullWidth
                 label="Amount"
@@ -544,7 +544,7 @@ const AdminScholarships: React.FC = () => {
                 onChange={(e) => setFormData({ ...formData, amount: e.target.value })}
               />
             </Grid>
-            <Grid item xs={12} sm={6}>
+            <Grid size={{ xs: 12, sm: 6 }}>
               <TextField
                 fullWidth
                 label="Max Applicants"
@@ -553,7 +553,7 @@ const AdminScholarships: React.FC = () => {
                 onChange={(e) => setFormData({ ...formData, maxApplicants: Number(e.target.value) })}
               />
             </Grid>
-            <Grid item xs={12} sm={6}>
+            <Grid size={{ xs: 12, sm: 6 }}>
               <TextField
                 fullWidth
                 label="Duration"
@@ -564,7 +564,7 @@ const AdminScholarships: React.FC = () => {
                 })}
               />
             </Grid>
-            <Grid item xs={12} sm={6}>
+            <Grid size={{ xs: 12, sm: 6 }}>
               <TextField
                 fullWidth
                 label="Minimum GPA"
@@ -576,7 +576,7 @@ const AdminScholarships: React.FC = () => {
                 })}
               />
             </Grid>
-            <Grid item xs={12} sm={6}>
+            <Grid size={{ xs: 12, sm: 6 }}>
               <LocalizationProvider dateAdapter={AdapterDateFns}>
                 <DatePicker
                   label="Deadline"
@@ -586,7 +586,7 @@ const AdminScholarships: React.FC = () => {
                 />
               </LocalizationProvider>
             </Grid>
-            <Grid item xs={12} sm={6}>
+            <Grid size={{ xs: 12, sm: 6 }}>
               <LocalizationProvider dateAdapter={AdapterDateFns}>
                 <DatePicker
                   label="Priority Deadline"
@@ -599,7 +599,7 @@ const AdminScholarships: React.FC = () => {
                 />
               </LocalizationProvider>
             </Grid>
-            <Grid item xs={12}>
+            <Grid size={12}>
               <FormControl fullWidth>
                 <InputLabel>Programs</InputLabel>
                 <Select
@@ -623,7 +623,7 @@ const AdminScholarships: React.FC = () => {
                 </Select>
               </FormControl>
             </Grid>
-            <Grid item xs={12}>
+            <Grid size={12}>
               <FormControl fullWidth>
                 <InputLabel>Semesters</InputLabel>
                 <Select
@@ -647,7 +647,7 @@ const AdminScholarships: React.FC = () => {
                 </Select>
               </FormControl>
             </Grid>
-            <Grid item xs={12}>
+            <Grid size={12}>
               <FormControlLabel
                 control={
                   <Switch
@@ -661,7 +661,7 @@ const AdminScholarships: React.FC = () => {
                 label="Renewable"
               />
             </Grid>
-            <Grid item xs={12}>
+            <Grid size={12}>
               <FormControlLabel
                 control={
                   <Switch

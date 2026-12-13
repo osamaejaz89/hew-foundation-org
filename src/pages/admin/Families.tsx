@@ -273,7 +273,7 @@ const AdminFamilies: React.FC = () => {
       <Card sx={{ mb: 3 }}>
         <CardContent>
           <Grid container spacing={2} alignItems="center">
-            <Grid item xs={12} md={4}>
+            <Grid size={{ xs: 12, md: 4 }}>
               <TextField
                 fullWidth
                 placeholder="Search families..."
@@ -285,7 +285,7 @@ const AdminFamilies: React.FC = () => {
                 }}
               />
             </Grid>
-            <Grid item xs={12} md={2}>
+            <Grid size={{ xs: 12, md: 2 }}>
               <FormControl fullWidth>
                 <InputLabel>Sort By</InputLabel>
                 <Select
@@ -300,7 +300,7 @@ const AdminFamilies: React.FC = () => {
                 </Select>
               </FormControl>
             </Grid>
-            <Grid item xs={12} md={2}>
+            <Grid size={{ xs: 12, md: 2 }}>
               <FormControl fullWidth>
                 <InputLabel>Sort Order</InputLabel>
                 <Select
@@ -313,7 +313,7 @@ const AdminFamilies: React.FC = () => {
                 </Select>
               </FormControl>
             </Grid>
-            <Grid item xs={12} md={2}>
+            <Grid size={{ xs: 12, md: 2 }}>
               <FormControl fullWidth>
                 <InputLabel>Status</InputLabel>
                 <Select
@@ -327,7 +327,7 @@ const AdminFamilies: React.FC = () => {
                 </Select>
               </FormControl>
             </Grid>
-            <Grid item xs={12} md={2}>
+            <Grid size={{ xs: 12, md: 2 }}>
               <Stack direction="row" spacing={1}>
                 <Button
                   variant="outlined"
@@ -507,23 +507,23 @@ const AdminFamilies: React.FC = () => {
         <DialogContent>
           {selectedFamily && (
             <Grid container spacing={3} sx={{ mt: 1 }}>
-              <Grid item xs={12} md={6}>
+              <Grid size={{ xs: 12, md: 6 }}>
                 <Typography variant="subtitle2" color="text.secondary">Family Code</Typography>
                 <Typography variant="body1" fontWeight="medium">{selectedFamily.familyCode}</Typography>
               </Grid>
-              <Grid item xs={12} md={6}>
+              <Grid size={{ xs: 12, md: 6 }}>
                 <Typography variant="subtitle2" color="text.secondary">Name</Typography>
                 <Typography variant="body1" fontWeight="medium">{getFamilyName(selectedFamily)}</Typography>
               </Grid>
-              <Grid item xs={12}>
+              <Grid size={12}>
                 <Typography variant="subtitle2" color="text.secondary">Description</Typography>
                 <Typography variant="body1">{getFamilyDescription(selectedFamily)}</Typography>
               </Grid>
-              <Grid item xs={12} md={6}>
+              <Grid size={{ xs: 12, md: 6 }}>
                 <Typography variant="subtitle2" color="text.secondary">Member Count</Typography>
                 <Typography variant="body1">{getMemberCount(selectedFamily)}</Typography>
               </Grid>
-              <Grid item xs={12} md={6}>
+              <Grid size={{ xs: 12, md: 6 }}>
                 <Typography variant="subtitle2" color="text.secondary">Status</Typography>
                 <Chip
                   label={getStatusLabel(selectedFamily.isActive)}
@@ -532,31 +532,31 @@ const AdminFamilies: React.FC = () => {
                 />
               </Grid>
               {selectedFamily.userId && (
-                <Grid item xs={12} md={6}>
+                <Grid size={{ xs: 12, md: 6 }}>
                   <Typography variant="subtitle2" color="text.secondary">Owner</Typography>
                   <Typography variant="body1">{selectedFamily.userId.name}</Typography>
                 </Grid>
               )}
               {selectedFamily.userId && (
-                <Grid item xs={12} md={6}>
+                <Grid size={{ xs: 12, md: 6 }}>
                   <Typography variant="subtitle2" color="text.secondary">Owner Email</Typography>
                   <Typography variant="body1">{selectedFamily.userId.email}</Typography>
                 </Grid>
               )}
-              <Grid item xs={12} md={6}>
+              <Grid size={{ xs: 12, md: 6 }}>
                 <Typography variant="subtitle2" color="text.secondary">Created</Typography>
                 <Typography variant="body1">
                   {new Date(selectedFamily.createdAt).toLocaleString()}
                 </Typography>
               </Grid>
-              <Grid item xs={12} md={6}>
+              <Grid size={{ xs: 12, md: 6 }}>
                 <Typography variant="subtitle2" color="text.secondary">Last Updated</Typography>
                 <Typography variant="body1">
                   {new Date(selectedFamily.updatedAt).toLocaleString()}
                 </Typography>
               </Grid>
               {selectedFamily.members && selectedFamily.members.length > 0 && (
-                <Grid item xs={12}>
+                <Grid size={12}>
                   <Typography variant="subtitle2" color="text.secondary" sx={{ mb: 2 }}>Family Members</Typography>
                   <Box sx={{ maxHeight: 300, overflow: 'auto' }}>
                     {selectedFamily.members.map((member, index) => (

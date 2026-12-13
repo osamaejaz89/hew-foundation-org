@@ -23,7 +23,7 @@ export const useUserApi = () => {
     refetchInterval: false,
     refetchOnWindowFocus: false,
     staleTime: USERS_STALE_MS,
-    cacheTime: USERS_CACHE_MS,
+    gcTime: USERS_CACHE_MS,
   });
   
   const deleteUser = useApiMutation<ApiResponse>('users', {
@@ -31,12 +31,12 @@ export const useUserApi = () => {
   });
   
   const addUser = useApiMutation<ApiResponse>('users', {
-    mutationFn: (data: Partial<User>) => apiRequest('users', 'POST', data)
+    mutationFn: (data: Partial<User>) => apiRequest('user/signup', 'POST', data)
   });
   
   const updateUser = useApiMutation<ApiResponse>('users', {
     mutationFn: (data: { id: string; [key: string]: any }) => 
-      apiRequest(`users/${data.id}`, 'PUT', data)
+      apiRequest(`user/user/${data.id}`, 'PUT', data)
   });
 
   const verifyUser = useApiMutation<ApiResponse>('users', {
@@ -48,7 +48,7 @@ export const useUserApi = () => {
     },
     onSuccess: (data) => {
       console.log("Verification success:", data);
-      queryClient.invalidateQueries(['list-users']);
+      queryClient.invalidateQueries({ queryKey: ['list-users'] });
     },
     onError: (error: ErrorWithPreviousUsers) => {
       console.error("Error:", error);

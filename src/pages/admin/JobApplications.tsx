@@ -148,12 +148,12 @@ const AdminJobApplications: React.FC = () => {
     return (
       <Grid container spacing={3}>
         {/* Personal Information */}
-        <Grid item xs={12}>
+        <Grid size={12}>
           <Typography variant="h6" gutterBottom>
             Personal Information
           </Typography>
           <Grid container spacing={2}>
-            <Grid item xs={12} sm={6}>
+            <Grid size={{ xs: 12, sm: 6 }}>
               <Typography>
                 <strong>Name:</strong> {selectedApplication.applicantName || 'N/A'}
               </Typography>
@@ -164,7 +164,7 @@ const AdminJobApplications: React.FC = () => {
                 <strong>Phone:</strong> {selectedApplication.phone || 'N/A'}
               </Typography>
             </Grid>
-            <Grid item xs={12} sm={6}>
+            <Grid size={{ xs: 12, sm: 6 }}>
               <Typography>
                 <strong>Current Company:</strong>{" "}
                 {selectedApplication.currentCompany || "N/A"}
@@ -177,12 +177,12 @@ const AdminJobApplications: React.FC = () => {
           </Grid>
         </Grid>
 
-        <Grid item xs={12}>
+        <Grid size={12}>
           <Divider />
         </Grid>
 
         {/* Education */}
-        <Grid item xs={12}>
+        <Grid size={12}>
           <Typography variant="h6" gutterBottom>
             Education
           </Typography>
@@ -209,12 +209,12 @@ const AdminJobApplications: React.FC = () => {
           )}
         </Grid>
 
-        <Grid item xs={12}>
+        <Grid size={12}>
           <Divider />
         </Grid>
 
         {/* Experience */}
-        <Grid item xs={12}>
+        <Grid size={12}>
           <Typography variant="h6" gutterBottom>
             Experience
           </Typography>
@@ -228,18 +228,18 @@ const AdminJobApplications: React.FC = () => {
           )}
         </Grid>
 
-        <Grid item xs={12}>
+        <Grid size={12}>
           <Divider />
         </Grid>
 
         {/* Job Information */}
-        <Grid item xs={12}>
+        <Grid size={12}>
           <Typography variant="h6" gutterBottom>
             Job Information
           </Typography>
           {selectedApplication.jobId ? (
             <Grid container spacing={2}>
-              <Grid item xs={12} sm={6}>
+              <Grid size={{ xs: 12, sm: 6 }}>
                 <Typography>
                   <strong>Position:</strong>{" "}
                   {selectedApplication.jobId.title || 'N/A'}
@@ -252,7 +252,7 @@ const AdminJobApplications: React.FC = () => {
                   <strong>Type:</strong> {selectedApplication.jobId.type || 'N/A'}
                 </Typography>
               </Grid>
-              <Grid item xs={12} sm={6}>
+              <Grid size={{ xs: 12, sm: 6 }}>
                 <Typography>
                   <strong>Location:</strong>{" "}
                   {selectedApplication.jobId.location?.isRemote
@@ -274,12 +274,12 @@ const AdminJobApplications: React.FC = () => {
           )}
         </Grid>
 
-        <Grid item xs={12}>
+        <Grid size={12}>
           <Divider />
         </Grid>
 
         {/* Application Details */}
-        <Grid item xs={12}>
+        <Grid size={12}>
           <Typography variant="h6" gutterBottom>
             Application Details
           </Typography>
@@ -308,12 +308,12 @@ const AdminJobApplications: React.FC = () => {
           </Typography>
         </Grid>
 
-        <Grid item xs={12}>
+        <Grid size={12}>
           <Divider />
         </Grid>
 
         {/* Status History */}
-        <Grid item xs={12}>
+        <Grid size={12}>
           <Typography variant="h6" gutterBottom>
             Status History
           </Typography>
@@ -354,7 +354,7 @@ const AdminJobApplications: React.FC = () => {
       <Card sx={{ mb: 3 }}>
         <CardContent>
           <Grid container spacing={2}>
-            <Grid item xs={12} sm={6} md={3}>
+            <Grid size={{ xs: 12, sm: 6, md: 3 }}>
               <FormControl fullWidth>
                 <InputLabel>Status</InputLabel>
                 <Select
@@ -371,7 +371,7 @@ const AdminJobApplications: React.FC = () => {
                 </Select>
               </FormControl>
             </Grid>
-            <Grid item xs={12} sm={6} md={3}>
+            <Grid size={{ xs: 12, sm: 6, md: 3 }}>
               <TextField
                 fullWidth
                 label="Job ID"
@@ -381,7 +381,7 @@ const AdminJobApplications: React.FC = () => {
                 }
               />
             </Grid>
-            <Grid item xs={12} sm={6} md={3}>
+            <Grid size={{ xs: 12, sm: 6, md: 3 }}>
               <TextField
                 fullWidth
                 label="Applicant ID"
@@ -391,7 +391,7 @@ const AdminJobApplications: React.FC = () => {
                 }
               />
             </Grid>
-            <Grid item xs={12} sm={6} md={3}>
+            <Grid size={{ xs: 12, sm: 6, md: 3 }}>
               <LocalizationProvider dateAdapter={AdapterDateFns}>
                 <DatePicker
                   label="Start Date"

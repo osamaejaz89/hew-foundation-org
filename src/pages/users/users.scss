@@ -1,140 +1,468 @@
-.users {
-  padding: 20px;
-  background-color: #f8f9fa;
-  min-height: 100vh;
+@use '../../styles/responsive' as r;
 
-  .info {
+.users {
+  padding: 20px 16px 32px;
+  min-height: 100%;
+  color: #1f2937;
+  background: #f3f5f8;
+  border-radius: 16px;
+
+  .users-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+
+    &__copy {
+      h1 {
+        margin: 0 0 6px;
+        font-size: 1.75rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: #111827;
+      }
+
+      p {
+        margin: 0;
+        max-width: 42rem;
+        color: #6b7280;
+        font-size: 0.95rem;
+        line-height: 1.5;
+      }
+    }
+
+    &__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      flex-shrink: 0;
+
+      .MuiButton-root {
+        white-space: nowrap;
+        text-transform: none;
+        font-weight: 600;
+        min-height: 40px;
+      }
+
+      .MuiButton-contained {
+        background-color: #1976d2;
+        box-shadow: none;
+
+        &:hover {
+          background-color: #1565c0;
+          box-shadow: none;
+        }
+      }
+
+      .MuiButton-outlined {
+        border-color: #d1d5db;
+        color: #374151;
+        background: #fff;
+
+        &:hover {
+          border-color: #1976d2;
+          background: rgba(25, 118, 210, 0.04);
+        }
+      }
+    }
+  }
+
+  .users-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .stat-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 18px;
+    background: #fff;
+    border: 1px solid #eef0f3;
+    border-radius: 12px;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+
+    &__icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+
+      &.total {
+        background: #eff6ff;
+        color: #1976d2;
+      }
+
+      &.pending {
+        background: #fff7ed;
+        color: #ea580c;
+      }
+
+      &.verified {
+        background: #ecfdf5;
+        color: #059669;
+      }
+    }
+
+    &__label {
+      display: block;
+      font-size: 0.8rem;
+      color: #6b7280;
+      margin-bottom: 2px;
+    }
+
+    &__value {
+      display: block;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #111827;
+      line-height: 1.2;
+    }
+  }
+
+  .users-toolbar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 24px;
-    padding: 0 10px;
+    gap: 12px;
+    margin-bottom: 14px;
+    padding: 12px 14px;
+    background: #fff;
+    border: 1px solid #eef0f3;
+    border-radius: 12px;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
 
-    h1 {
-      color: #343a40;
-      font-size: 24px;
-      font-weight: 600;
+    &__controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 0;
     }
 
-    button {
-      background-color: #1976d2;
-      color: white;
-      border: none;
-      padding: 8px 16px;
-      border-radius: 6px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background-color 0.2s;
-      min-width: 140px;
-      height: 40px;
+    .search-field {
+      position: relative;
+      flex: 1;
+      max-width: 360px;
+      min-width: 180px;
 
-      &:hover {
-        background-color: #1565c0;
+      &__icon {
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #9ca3af;
+        font-size: 20px;
+      }
+
+      input {
+        width: 100%;
+        height: 40px;
+        padding: 0 12px 0 40px;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        color: #111827;
+        background: #fff;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+        &:focus {
+          outline: none;
+          border-color: #1976d2;
+          box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.12);
+        }
+
+        &::placeholder {
+          color: #9ca3af;
+        }
       }
     }
-  }
 
-  // Avatar styling
-  .avatar-cell {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    
-    .avatar-image {
-      width: 35px;
-      height: 35px;
-      border-radius: 50%;
-      object-fit: cover;
-      background-color: #f5f5f5;
-      border: 1px solid #e0e0e0;
+    .status-filter {
+      min-width: 160px;
+      background: #fff;
+    }
+
+    .result-count {
+      color: #6b7280;
+      white-space: nowrap;
     }
   }
 
-  // Date cell styling
-  .date-cell {
-    color: #6c757d;
-    font-size: 14px;
-  }
+  .users-table {
+    .data-table-container {
+      padding: 16px;
+      border: 1px solid #eef0f3;
+      border-radius: 12px;
+      box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+    }
 
-  // Responsive adjustments
-  @media (max-width: 768px) {
-    padding: 10px;
+    .MuiDataGrid-root {
+      border: none;
+    }
 
-    .info {
-      flex-direction: column;
-      gap: 15px;
-      align-items: flex-start;
+    .MuiDataGrid-columnHeaders {
+      background: #f8fafc;
+    }
 
-      button {
+    .MuiDataGrid-cell {
+      display: flex !important;
+      align-items: center !important;
+      overflow: hidden;
+      white-space: normal !important;
+      line-height: normal !important;
+      text-overflow: clip !important;
+    }
+
+    .MuiDataGrid-cellContent {
+      width: 100%;
+      max-height: none !important;
+      overflow: visible !important;
+      white-space: normal !important;
+      line-height: normal !important;
+      text-overflow: clip !important;
+    }
+
+    .MuiDataGrid-cell[data-field="name"] {
+      .user-cell {
         width: 100%;
       }
     }
-  }
-}
 
-.status-cell {
-  padding: 5px 10px;
-  border-radius: 4px;
-  width: fit-content;
-  font-weight: 500;
-  text-align: center;
-  
-  &.pending {
-    background-color: #fff3e0;
-    color: #ff9800;
-    cursor: pointer;
-    transition: background-color 0.2s;
-    
-    &:hover {
-      background-color: #ffe0b2;
+    .MuiDataGrid-row:hover {
+      background: #f8fafc;
     }
   }
-  
-  &.approved {
-    background-color: #e8f5e9;
-    color: #4caf50;
-  }
-}
 
-.action-cell {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  justify-content: center;
-
-  .edit-button, .delete-button {
+  .user-cell {
     display: flex;
     align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+  }
+
+  .user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
     justify-content: center;
-    width: 35px;
-    height: 35px;
-    border-radius: 4px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    padding: 6px;
+    background: linear-gradient(135deg, #dbeafe, #eff6ff);
+    color: #1d4ed8;
+    font-size: 0.8rem;
+    font-weight: 700;
+    border: 1px solid #e2e8f0;
 
     img {
-      width: 18px;
-      height: 18px;
-      object-fit: contain;
-    }
-
-    &:hover {
-      background-color: rgba(0, 0, 0, 0.04);
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
   }
 
-  .edit-button:hover {
-    background-color: rgba(25, 118, 210, 0.08);
-    img {
-      filter: invert(39%) sepia(57%) saturate(2281%) hue-rotate(196deg) brightness(95%) contrast(90%);
+  .user-meta {
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    overflow: hidden;
+  }
+
+  .user-name {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #111827;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .user-email,
+  .user-joined {
+    display: block;
+    font-size: 0.8rem;
+    line-height: 1.3;
+    color: #6b7280;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .muted-cell {
+    color: #6b7280;
+    font-size: 0.9rem;
+  }
+
+  .status-chip {
+    font-weight: 600;
+    border-radius: 999px;
+
+    &.pending {
+      background: #fff7ed !important;
+      color: #c2410c !important;
+    }
+
+    &.verified {
+      background: #ecfdf5 !important;
+      color: #047857 !important;
     }
   }
 
-  .delete-button:hover {
-    background-color: rgba(211, 47, 47, 0.08);
-    img {
-      filter: invert(36%) sepia(51%) saturate(3731%) hue-rotate(337deg) brightness(90%) contrast(90%);
+  .action-btn {
+    &.edit {
+      color: #1976d2;
+    }
+
+    &.delete {
+      color: #dc2626;
+    }
+  }
+
+  .users-mobile-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .user-card {
+    background: #fff;
+    border: 1px solid #eef0f3;
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+
+    &__top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    &__details {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border-radius: 10px;
+    }
+
+    &__actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+
+      .MuiButton-root {
+        flex: 1;
+        min-width: 120px;
+      }
+    }
+  }
+
+  .detail-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #4b5563;
+    font-size: 0.875rem;
+    min-width: 0;
+
+    svg {
+      color: #9ca3af;
+      flex-shrink: 0;
+    }
+
+    span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  .empty-state {
+    padding: 36px 18px;
+    text-align: center;
+    color: #6b7280;
+    background: #fff;
+    border: 1px dashed #d1d5db;
+    border-radius: 12px;
+  }
+
+  @include r.md {
+    padding: 14px 10px 24px;
+
+    .users-header {
+      flex-direction: column;
+
+      &__actions {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+
+        .MuiButton-root {
+          width: 100%;
+        }
+      }
+    }
+
+    .users-stats {
+      grid-template-columns: 1fr;
+    }
+
+    .users-toolbar {
+      flex-direction: column;
+      align-items: stretch;
+
+      &__controls {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .search-field {
+        max-width: none;
+        min-width: 0;
+      }
+
+      .status-filter {
+        width: 100%;
+        min-width: 0;
+      }
+
+      .result-count {
+        text-align: left;
+      }
+    }
+  }
+
+  @include r.sm {
+    padding: 12px 8px 20px;
+
+    .users-header__copy h1 {
+      font-size: 1.4rem;
+    }
+
+    .users-header__actions {
+      grid-template-columns: 1fr;
+    }
+
+    .stat-card {
+      padding: 14px;
     }
   }
 }

@@ -281,7 +281,7 @@ const AdminFamilyMembers: React.FC = () => {
       <Card sx={{ mb: 3 }}>
         <CardContent>
           <Grid container spacing={2} alignItems="center">
-            <Grid item xs={12} md={3}>
+            <Grid size={{ xs: 12, md: 3 }}>
               <TextField
                 fullWidth
                 placeholder="Search members..."
@@ -293,7 +293,7 @@ const AdminFamilyMembers: React.FC = () => {
                 }}
               />
             </Grid>
-            <Grid item xs={12} md={2}>
+            <Grid size={{ xs: 12, md: 2 }}>
               <FormControl fullWidth>
                 <InputLabel>Gender</InputLabel>
                 <Select
@@ -308,7 +308,7 @@ const AdminFamilyMembers: React.FC = () => {
                 </Select>
               </FormControl>
             </Grid>
-            <Grid item xs={12} md={2}>
+            <Grid size={{ xs: 12, md: 2 }}>
               <FormControl fullWidth>
                 <InputLabel>Status</InputLabel>
                 <Select
@@ -323,7 +323,7 @@ const AdminFamilyMembers: React.FC = () => {
                 </Select>
               </FormControl>
             </Grid>
-            <Grid item xs={12} md={2}>
+            <Grid size={{ xs: 12, md: 2 }}>
               <FormControl fullWidth>
                 <InputLabel>Relationship</InputLabel>
                 <Select
@@ -341,7 +341,7 @@ const AdminFamilyMembers: React.FC = () => {
                 </Select>
               </FormControl>
             </Grid>
-            <Grid item xs={12} md={3}>
+            <Grid size={{ xs: 12, md: 3 }}>
               <Stack direction="row" spacing={1}>
                 <Button
                   variant="outlined"
@@ -523,7 +523,7 @@ const AdminFamilyMembers: React.FC = () => {
         <DialogTitle>Edit Family Member</DialogTitle>
         <DialogContent>
           <Grid container spacing={3} sx={{ mt: 1 }}>
-            <Grid item xs={12} md={6}>
+            <Grid size={{ xs: 12, md: 6 }}>
               <TextField
                 fullWidth
                 label="First Name"
@@ -531,7 +531,7 @@ const AdminFamilyMembers: React.FC = () => {
                 onChange={(e) => setEditForm(prev => ({ ...prev, firstName: e.target.value }))}
               />
             </Grid>
-            <Grid item xs={12} md={6}>
+            <Grid size={{ xs: 12, md: 6 }}>
               <TextField
                 fullWidth
                 label="Last Name"
@@ -539,7 +539,7 @@ const AdminFamilyMembers: React.FC = () => {
                 onChange={(e) => setEditForm(prev => ({ ...prev, lastName: e.target.value }))}
               />
             </Grid>
-            <Grid item xs={12} md={6}>
+            <Grid size={{ xs: 12, md: 6 }}>
               <LocalizationProvider dateAdapter={AdapterDateFns}>
                 <DatePicker
                   label="Date of Birth"
@@ -552,7 +552,7 @@ const AdminFamilyMembers: React.FC = () => {
                 />
               </LocalizationProvider>
             </Grid>
-            <Grid item xs={12} md={6}>
+            <Grid size={{ xs: 12, md: 6 }}>
               <FormControl fullWidth>
                 <InputLabel>Gender</InputLabel>
                 <Select
@@ -566,7 +566,7 @@ const AdminFamilyMembers: React.FC = () => {
                 </Select>
               </FormControl>
             </Grid>
-            <Grid item xs={12} md={6}>
+            <Grid size={{ xs: 12, md: 6 }}>
               <TextField
                 fullWidth
                 label="Birth Place"
@@ -574,7 +574,7 @@ const AdminFamilyMembers: React.FC = () => {
                 onChange={(e) => setEditForm(prev => ({ ...prev, birthPlace: e.target.value }))}
               />
             </Grid>
-            <Grid item xs={12} md={6}>
+            <Grid size={{ xs: 12, md: 6 }}>
               <TextField
                 fullWidth
                 label="Current Location"
@@ -582,7 +582,7 @@ const AdminFamilyMembers: React.FC = () => {
                 onChange={(e) => setEditForm(prev => ({ ...prev, currentLocation: e.target.value }))}
               />
             </Grid>
-            <Grid item xs={12} md={6}>
+            <Grid size={{ xs: 12, md: 6 }}>
               <TextField
                 fullWidth
                 label="Occupation"
@@ -590,7 +590,7 @@ const AdminFamilyMembers: React.FC = () => {
                 onChange={(e) => setEditForm(prev => ({ ...prev, occupation: e.target.value }))}
               />
             </Grid>
-            <Grid item xs={12} md={6}>
+            <Grid size={{ xs: 12, md: 6 }}>
               <TextField
                 fullWidth
                 label="Education"
@@ -598,7 +598,7 @@ const AdminFamilyMembers: React.FC = () => {
                 onChange={(e) => setEditForm(prev => ({ ...prev, education: e.target.value }))}
               />
             </Grid>
-            <Grid item xs={12}>
+            <Grid size={12}>
               <TextField
                 fullWidth
                 label="Biography"
@@ -608,7 +608,7 @@ const AdminFamilyMembers: React.FC = () => {
                 rows={3}
               />
             </Grid>
-            <Grid item xs={12} md={6}>
+            <Grid size={{ xs: 12, md: 6 }}>
               <TextField
                 fullWidth
                 label="Profile Picture URL"
@@ -616,7 +616,7 @@ const AdminFamilyMembers: React.FC = () => {
                 onChange={(e) => setEditForm(prev => ({ ...prev, profilePicture: e.target.value }))}
               />
             </Grid>
-            <Grid item xs={12} md={6}>
+            <Grid size={{ xs: 12, md: 6 }}>
               <TextField
                 fullWidth
                 label="Relationship Type"
@@ -624,7 +624,7 @@ const AdminFamilyMembers: React.FC = () => {
                 onChange={(e) => setEditForm(prev => ({ ...prev, relationshipType: e.target.value }))}
               />
             </Grid>
-            <Grid item xs={12}>
+            <Grid size={12}>
               <FormControlLabel
                 control={
                   <Switch
@@ -659,7 +659,7 @@ const AdminFamilyMembers: React.FC = () => {
               
               <TabPanel value={tabValue} index={0}>
                 <Grid container spacing={3}>
-                  <Grid item xs={12} md={4}>
+                  <Grid size={{ xs: 12, md: 4 }}>
                     <Box display="flex" flexDirection="column" alignItems="center">
                       <Avatar 
                         src={selectedMember.profilePicture}
@@ -677,7 +677,7 @@ const AdminFamilyMembers: React.FC = () => {
                       />
                     </Box>
                   </Grid>
-                  <Grid item xs={12} md={8}>
+                  <Grid size={{ xs: 12, md: 8 }}>
                     <List>
                       <ListItem>
                         <ListItemAvatar>

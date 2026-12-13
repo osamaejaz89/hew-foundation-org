@@ -151,7 +151,7 @@ const HomeUpdates: React.FC = () => {
           Add new image
         </Typography>
         <Grid container spacing={2} alignItems="center">
-          <Grid item xs={12} md={3}>
+          <Grid size={{ xs: 12, md: 3 }}>
             <TextField
               fullWidth
               size="small"
@@ -161,7 +161,7 @@ const HomeUpdates: React.FC = () => {
               onChange={(e) => setUploadTitle(e.target.value)}
             />
           </Grid>
-          <Grid item xs={12} md={3}>
+          <Grid size={{ xs: 12, md: 3 }}>
             <TextField
               fullWidth
               size="small"
@@ -171,7 +171,7 @@ const HomeUpdates: React.FC = () => {
               onChange={(e) => setUploadDescription(e.target.value)}
             />
           </Grid>
-          <Grid item xs={12} md={4}>
+          <Grid size={{ xs: 12, md: 4 }}>
             <input
               ref={fileInputRef}
               type="file"
@@ -207,7 +207,7 @@ const HomeUpdates: React.FC = () => {
       ) : (
         <Grid container spacing={2}>
           {images.map((img) => (
-            <Grid item xs={12} sm={6} md={4} key={img.id}>
+            <Grid key={img.id} size={{ xs: 12, sm: 6, md: 4 }}>
               <Card sx={{ position: "relative", overflow: "hidden" }}>
                 <CardMedia
                   component="img"

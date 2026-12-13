@@ -6,7 +6,7 @@ import "./Login.scss";
 const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const { mutate, isLoading, error } = useLogin();
+  const { mutate, isPending, error } = useLogin();
 
   const errorMessage = (error: any | null) => {
     return error?.message || "An error occurred during login.";
@@ -64,9 +64,9 @@ const Login = () => {
           <button 
             type="submit" 
             className="login-button"
-            disabled={isLoading}
+            disabled={isPending}
           >
-            {isLoading ? (
+            {isPending ? (
               <CircularProgress size={20} style={{ color: "#fff" }} />
             ) : (
               "Sign In"

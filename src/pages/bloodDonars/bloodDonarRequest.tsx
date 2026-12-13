@@ -34,7 +34,7 @@ export default function BloodDonorRequest() {
               : "Request Rejected Successfully!"
           );
           setSelectedDonor(null); // Close modal
-          queryClient.invalidateQueries(["blood/donor-request/"]); // Refresh blood requests
+          queryClient.invalidateQueries({ queryKey: [] }); // Refresh blood requests
         },
         onError: () => {
           toast.error(
@@ -75,7 +75,7 @@ export default function BloodDonorRequest() {
       <Grid container spacing={3}>
         {donorRequests.length > 0 ? (
           donorRequests.map((donor: any) => (
-            <Grid item xs={12} sm={6} key={donor._id}>
+            <Grid key={donor._id} size={{ xs: 12, sm: 6 }}>
               <HorizontalCard donor={donor} onViewDetails={setSelectedDonor} />
             </Grid>
           ))
@@ -158,18 +158,18 @@ export default function BloodDonorRequest() {
             sx={{ mr: 2, width: "40%" }}
             color="success"
             onClick={() => handleApproval(true)}
-            disabled={approveRejectMutation.isLoading}
+            disabled={approveRejectMutation.isPending}
           >
-            {approveRejectMutation.isLoading ? "Approving..." : "Approve"}
+            {approveRejectMutation.isPending ? "Approving..." : "Approve"}
           </Button>
           <Button
             variant="contained"
             sx={{ ml: 2, width: "40%" }}
             color="error"
             onClick={() => handleApproval(false)}
-            disabled={approveRejectMutation.isLoading}
+            disabled={approveRejectMutation.isPending}
           >
-            {approveRejectMutation.isLoading ? "Rejecting..." : "Reject"}
+            {approveRejectMutation.isPending ? "Rejecting..." : "Reject"}
           </Button>
         </DialogActions>
       </Dialog>

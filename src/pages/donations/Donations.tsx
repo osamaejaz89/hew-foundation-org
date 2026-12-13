@@ -299,7 +299,7 @@ const Donations = () => {
                 }}
                 onApprove={() => handleApproval(true)}
                 onReject={() => handleApproval(false)}
-                loading={approveMutation.isLoading}
+                loading={approveMutation.isPending}
                 remarks={remarks}
                 onRemarksChange={(value: string) => setRemarks(value)}
             />

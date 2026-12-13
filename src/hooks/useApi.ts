@@ -65,28 +65,28 @@ export const useApiMutationPut = <T>(
   endpoint: string,
   options: UseMutationOptions<T, AxiosError, any, unknown> = {}
 ) => {
-  return useMutation<T, AxiosError, any>(
-    (data) => apiRequest<T>(endpoint, "PUT", data),
-    options
-  );
+  return useMutation<T, AxiosError, any>({
+    ...options,
+    mutationFn: (data) => apiRequest<T>(endpoint, "PUT", data),
+  });
 };
 
 export const useApiMutationDelete = <T>(
   endpoint: string,
   options: UseMutationOptions<T, AxiosError, any, unknown> = {}
 ) => {
-  return useMutation<T, AxiosError, any>(
-    (data) => apiRequest<T>(endpoint, "DELETE", data),
-    options
-  );
+  return useMutation<T, AxiosError, any>({
+    ...options,
+    mutationFn: (data) => apiRequest<T>(endpoint, "DELETE", data),
+  });
 };
 
 export const useApiMutationPatch = <T>(
   endpoint: string,
   options: UseMutationOptions<T, AxiosError, any, unknown> = {}
 ) => {
-  return useMutation<T, AxiosError, any>(
-    (data) => apiRequest<T>(endpoint, "PATCH", data),
-    options
-  );
+  return useMutation<T, AxiosError, any>({
+    ...options,
+    mutationFn: (data) => apiRequest<T>(endpoint, "PATCH", data),
+  });
 };

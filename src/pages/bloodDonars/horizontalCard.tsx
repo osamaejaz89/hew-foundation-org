@@ -39,11 +39,11 @@ const HorizontalCard: React.FC<CardProps> = ({
       <CardContent>
         <Grid container spacing={2} alignItems="center">
           {/* Blood Icon */}
-          <Grid item>
+          <Grid>
             <BloodIcon fontSize="large" />
           </Grid>
           {/* Donor Info */}
-          <Grid item xs>
+          <Grid size="grow">
             <Typography variant="h6" gutterBottom>
               {checkPagePath ? donor?.contactPerson : donor?.donorName}
             </Typography>

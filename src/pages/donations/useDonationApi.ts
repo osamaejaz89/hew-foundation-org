@@ -11,7 +11,7 @@ export const useDonations = (options = {}) => {
     refetchOnWindowFocus: false,
     refetchInterval: false,
     staleTime: DONATIONS_STALE_MS,
-    cacheTime: DONATIONS_CACHE_MS,
+    gcTime: DONATIONS_CACHE_MS,
     ...options,
   });
 };

@@ -74,7 +74,7 @@ const DonationDetailsModal = ({
                 <DialogContent sx={{ p: 3 }}>
                     <Grid container spacing={3}>
                         {/* Donor Information Section */}
-                        <Grid item xs={12}>
+                        <Grid size={12}>
                             <Typography variant="subtitle1" sx={{
                                 fontWeight: 600,
                                 color: '#1976d2',
@@ -88,7 +88,7 @@ const DonationDetailsModal = ({
                                 borderRadius: 1
                             }}>
                                 <Grid container spacing={2}>
-                                    <Grid item xs={12} md={6}>
+                                    <Grid size={{ xs: 12, md: 6 }}>
                                         <Typography variant="body2" color="text.secondary">
                                             Donor Name
                                         </Typography>
@@ -96,7 +96,7 @@ const DonationDetailsModal = ({
                                             {donation.user?.name}
                                         </Typography>
                                     </Grid>
-                                    <Grid item xs={12} md={6}>
+                                    <Grid size={{ xs: 12, md: 6 }}>
                                         <Typography variant="body2" color="text.secondary">
                                             Email
                                         </Typography>
@@ -109,7 +109,7 @@ const DonationDetailsModal = ({
                         </Grid>
 
                         {/* Donation Details Section */}
-                        <Grid item xs={12}>
+                        <Grid size={12}>
                             <Typography variant="subtitle1" sx={{
                                 fontWeight: 600,
                                 color: '#1976d2',
@@ -123,7 +123,7 @@ const DonationDetailsModal = ({
                                 borderRadius: 1
                             }}>
                                 <Grid container spacing={2}>
-                                    <Grid item xs={12} md={6}>
+                                    <Grid size={{ xs: 12, md: 6 }}>
                                         <Typography variant="body2" color="text.secondary">
                                             Amount
                                         </Typography>
@@ -131,7 +131,7 @@ const DonationDetailsModal = ({
                                             {donation?.amount} {donation?.currency}
                                         </Typography>
                                     </Grid>
-                                    <Grid item xs={12} md={6}>
+                                    <Grid size={{ xs: 12, md: 6 }}>
                                         <Typography variant="body2" color="text.secondary">
                                             Type
                                         </Typography>
@@ -139,7 +139,7 @@ const DonationDetailsModal = ({
                                             {donation?.donationType}
                                         </Typography>
                                     </Grid>
-                                    <Grid item xs={12} md={6}>
+                                    <Grid size={{ xs: 12, md: 6 }}>
                                         <Typography variant="body2" color="text.secondary">
                                             Status
                                         </Typography>
@@ -153,7 +153,7 @@ const DonationDetailsModal = ({
                                             {donation?.status}
                                         </Typography>
                                     </Grid>
-                                    <Grid item xs={12} md={6}>
+                                    <Grid size={{ xs: 12, md: 6 }}>
                                         <Typography variant="body2" color="text.secondary">
                                             Date
                                         </Typography>
@@ -165,7 +165,7 @@ const DonationDetailsModal = ({
                             </Box>
                         </Grid>
                         {/* User Details Section */}
-                        <Grid item xs={12}>
+                        <Grid size={12}>
                             <Typography variant="subtitle1" sx={{
                                 fontWeight: 600,
                                 color: '#1976d2',
@@ -179,7 +179,7 @@ const DonationDetailsModal = ({
                                 borderRadius: 1
                             }}>
                                 <Grid container spacing={2}>
-                                    <Grid item xs={12} md={6}>
+                                    <Grid size={{ xs: 12, md: 6 }}>
                                         <Typography variant="body2" color="text.secondary">
                                             Phone
                                         </Typography>
@@ -187,7 +187,7 @@ const DonationDetailsModal = ({
                                             {donation?.user?.phone}
                                         </Typography>
                                     </Grid>
-                                    <Grid item xs={12} md={6}>
+                                    <Grid size={{ xs: 12, md: 6 }}>
                                         <Typography variant="body2" color="text.secondary">
                                             CNIC
                                         </Typography>
@@ -203,7 +203,7 @@ const DonationDetailsModal = ({
 
                         {/* Receipt Section */}
                         {donation?.receiptUrl && (
-                            <Grid item xs={12}>
+                            <Grid size={12}>
                                 <Typography variant="subtitle1" sx={{
                                     fontWeight: 600,
                                     color: '#1976d2',

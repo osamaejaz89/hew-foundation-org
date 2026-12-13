@@ -344,7 +344,7 @@ const AdminJobs: React.FC = () => {
       <Card sx={{ mb: 3 }}>
         <CardContent>
           <Grid container spacing={2}>
-            <Grid item xs={12} sm={6} md={3}>
+            <Grid size={{ xs: 12, sm: 6, md: 3 }}>
               <FormControl fullWidth>
                 <InputLabel>Status</InputLabel>
                 <Select
@@ -362,7 +362,7 @@ const AdminJobs: React.FC = () => {
                 </Select>
               </FormControl>
             </Grid>
-            <Grid item xs={12} sm={6} md={3}>
+            <Grid size={{ xs: 12, sm: 6, md: 3 }}>
               <FormControl fullWidth>
                 <InputLabel>Type</InputLabel>
                 <Select
@@ -380,7 +380,7 @@ const AdminJobs: React.FC = () => {
                 </Select>
               </FormControl>
             </Grid>
-            <Grid item xs={12} sm={6} md={3}>
+            <Grid size={{ xs: 12, sm: 6, md: 3 }}>
               <TextField
                 fullWidth
                 label="Location"
@@ -390,7 +390,7 @@ const AdminJobs: React.FC = () => {
                 }
               />
             </Grid>
-            <Grid item xs={12} sm={6} md={3}>
+            <Grid size={{ xs: 12, sm: 6, md: 3 }}>
               <LocalizationProvider dateAdapter={AdapterDateFns}>
                 <DatePicker
                   label="Start Date"
@@ -550,7 +550,7 @@ const AdminJobs: React.FC = () => {
         <DialogTitle>Create New Job</DialogTitle>
         <DialogContent>
           <Grid container spacing={2} sx={{ mt: 1 }}>
-            <Grid item xs={12}>
+            <Grid size={12}>
               <TextField
                 fullWidth
                 label="Job Title"
@@ -562,12 +562,12 @@ const AdminJobs: React.FC = () => {
             </Grid>
 
             {/* Company Information */}
-            <Grid item xs={12}>
+            <Grid size={12}>
               <Typography variant="h6" gutterBottom>
                 Company Information
               </Typography>
             </Grid>
-            <Grid item xs={12} sm={6}>
+            <Grid size={{ xs: 12, sm: 6 }}>
               <TextField
                 fullWidth
                 label="Company Name"
@@ -580,7 +580,7 @@ const AdminJobs: React.FC = () => {
                 }
               />
             </Grid>
-            <Grid item xs={12} sm={6}>
+            <Grid size={{ xs: 12, sm: 6 }}>
               <TextField
                 fullWidth
                 label="Company Logo URL"
@@ -593,7 +593,7 @@ const AdminJobs: React.FC = () => {
                 }
               />
             </Grid>
-            <Grid item xs={12} sm={6}>
+            <Grid size={{ xs: 12, sm: 6 }}>
               <TextField
                 fullWidth
                 label="Company Website"
@@ -606,7 +606,7 @@ const AdminJobs: React.FC = () => {
                 }
               />
             </Grid>
-            <Grid item xs={12} sm={6}>
+            <Grid size={{ xs: 12, sm: 6 }}>
               <TextField
                 fullWidth
                 label="Company Size"
@@ -619,7 +619,7 @@ const AdminJobs: React.FC = () => {
                 }
               />
             </Grid>
-            <Grid item xs={12} sm={6}>
+            <Grid size={{ xs: 12, sm: 6 }}>
               <TextField
                 fullWidth
                 label="Industry"
@@ -634,12 +634,12 @@ const AdminJobs: React.FC = () => {
             </Grid>
 
             {/* Location Information */}
-            <Grid item xs={12}>
+            <Grid size={12}>
               <Typography variant="h6" gutterBottom>
                 Location Information
               </Typography>
             </Grid>
-            <Grid item xs={12} sm={6}>
+            <Grid size={{ xs: 12, sm: 6 }}>
               <TextField
                 fullWidth
                 label="City"
@@ -652,7 +652,7 @@ const AdminJobs: React.FC = () => {
                 }
               />
             </Grid>
-            <Grid item xs={12} sm={6}>
+            <Grid size={{ xs: 12, sm: 6 }}>
               <TextField
                 fullWidth
                 label="Country"
@@ -665,7 +665,7 @@ const AdminJobs: React.FC = () => {
                 }
               />
             </Grid>
-            <Grid item xs={12}>
+            <Grid size={12}>
               <TextField
                 fullWidth
                 label="Address"
@@ -678,7 +678,7 @@ const AdminJobs: React.FC = () => {
                 }
               />
             </Grid>
-            <Grid item xs={12}>
+            <Grid size={12}>
               <FormControl>
                 <FormHelperText>Remote Work</FormHelperText>
                 <Select
@@ -700,12 +700,12 @@ const AdminJobs: React.FC = () => {
             </Grid>
 
             {/* Job Details */}
-            <Grid item xs={12}>
+            <Grid size={12}>
               <Typography variant="h6" gutterBottom>
                 Job Details
               </Typography>
             </Grid>
-            <Grid item xs={12} sm={6}>
+            <Grid size={{ xs: 12, sm: 6 }}>
               <FormControl fullWidth>
                 <InputLabel>Job Type</InputLabel>
                 <Select
@@ -720,7 +720,7 @@ const AdminJobs: React.FC = () => {
                 </Select>
               </FormControl>
             </Grid>
-            <Grid item xs={12} sm={6}>
+            <Grid size={{ xs: 12, sm: 6 }}>
               <TextField
                 fullWidth
                 label="Education"
@@ -732,7 +732,7 @@ const AdminJobs: React.FC = () => {
             </Grid>
 
             {/* Experience */}
-            <Grid item xs={12} sm={4}>
+            <Grid size={{ xs: 12, sm: 4 }}>
               <TextField
                 fullWidth
                 type="number"
@@ -749,7 +749,7 @@ const AdminJobs: React.FC = () => {
                 }
               />
             </Grid>
-            <Grid item xs={12} sm={4}>
+            <Grid size={{ xs: 12, sm: 4 }}>
               <TextField
                 fullWidth
                 type="number"
@@ -766,7 +766,7 @@ const AdminJobs: React.FC = () => {
                 }
               />
             </Grid>
-            <Grid item xs={12} sm={4}>
+            <Grid size={{ xs: 12, sm: 4 }}>
               <FormControl fullWidth>
                 <InputLabel>Unit</InputLabel>
                 <Select
@@ -788,7 +788,7 @@ const AdminJobs: React.FC = () => {
             </Grid>
 
             {/* Salary */}
-            <Grid item xs={12} sm={4}>
+            <Grid size={{ xs: 12, sm: 4 }}>
               <TextField
                 fullWidth
                 type="number"
@@ -805,7 +805,7 @@ const AdminJobs: React.FC = () => {
                 }
               />
             </Grid>
-            <Grid item xs={12} sm={4}>
+            <Grid size={{ xs: 12, sm: 4 }}>
               <TextField
                 fullWidth
                 type="number"
@@ -822,7 +822,7 @@ const AdminJobs: React.FC = () => {
                 }
               />
             </Grid>
-            <Grid item xs={12} sm={4}>
+            <Grid size={{ xs: 12, sm: 4 }}>
               <FormControl fullWidth>
                 <InputLabel>Currency</InputLabel>
                 <Select
@@ -843,7 +843,7 @@ const AdminJobs: React.FC = () => {
                 </Select>
               </FormControl>
             </Grid>
-            <Grid item xs={12} sm={6}>
+            <Grid size={{ xs: 12, sm: 6 }}>
               <FormControl fullWidth>
                 <InputLabel>Period</InputLabel>
                 <Select
@@ -864,7 +864,7 @@ const AdminJobs: React.FC = () => {
                 </Select>
               </FormControl>
             </Grid>
-            <Grid item xs={12} sm={6}>
+            <Grid size={{ xs: 12, sm: 6 }}>
               <FormControl>
                 <FormHelperText>Negotiable</FormHelperText>
                 <Select
@@ -886,7 +886,7 @@ const AdminJobs: React.FC = () => {
             </Grid>
 
             {/* Description */}
-            <Grid item xs={12}>
+            <Grid size={12}>
               <TextField
                 fullWidth
                 multiline
@@ -900,7 +900,7 @@ const AdminJobs: React.FC = () => {
             </Grid>
 
             {/* Requirements */}
-            <Grid item xs={12}>
+            <Grid size={12}>
               <Typography variant="h6" gutterBottom>
                 Requirements
               </Typography>
@@ -932,7 +932,7 @@ const AdminJobs: React.FC = () => {
             </Grid>
 
             {/* Responsibilities */}
-            <Grid item xs={12}>
+            <Grid size={12}>
               <Typography variant="h6" gutterBottom>
                 Responsibilities
               </Typography>
@@ -964,7 +964,7 @@ const AdminJobs: React.FC = () => {
             </Grid>
 
             {/* Skills */}
-            <Grid item xs={12}>
+            <Grid size={12}>
               <Typography variant="h6" gutterBottom>
                 Skills
               </Typography>
@@ -993,7 +993,7 @@ const AdminJobs: React.FC = () => {
             </Grid>
 
             {/* Benefits */}
-            <Grid item xs={12}>
+            <Grid size={12}>
               <Typography variant="h6" gutterBottom>
                 Benefits
               </Typography>
@@ -1030,7 +1030,7 @@ const AdminJobs: React.FC = () => {
             </Grid>
 
             {/* Deadline */}
-            <Grid item xs={12}>
+            <Grid size={12}>
               <LocalizationProvider dateAdapter={AdapterDateFns}>
                 <DatePicker
                   label="Application Deadline"
@@ -1047,12 +1047,12 @@ const AdminJobs: React.FC = () => {
             </Grid>
 
             {/* Metadata */}
-            <Grid item xs={12}>
+            <Grid size={12}>
               <Typography variant="h6" gutterBottom>
                 Metadata
               </Typography>
               <Grid container spacing={2}>
-                <Grid item xs={12} sm={6}>
+                <Grid size={{ xs: 12, sm: 6 }}>
                   <FormControl>
                     <FormHelperText>Urgent Position</FormHelperText>
                     <Select
@@ -1072,7 +1072,7 @@ const AdminJobs: React.FC = () => {
                     </Select>
                   </FormControl>
                 </Grid>
-                <Grid item xs={12} sm={6}>
+                <Grid size={{ xs: 12, sm: 6 }}>
                   <FormControl>
                     <FormHelperText>Featured Job</FormHelperText>
                     <Select
@@ -1092,7 +1092,7 @@ const AdminJobs: React.FC = () => {
                     </Select>
                   </FormControl>
                 </Grid>
-                <Grid item xs={12}>
+                <Grid size={12}>
                   <TextField
                     fullWidth
                     label="Tags (comma-separated)"
