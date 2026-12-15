@@ -93,6 +93,15 @@ const Users = () => {
         await updateUser.mutateAsync({ id: editData._id, ...data });
         toast.success("User updated successfully");
       } else {
+        if (
+          data.password &&
+          !/^(?=.*[A-Za-z])(?=.*\d).{8,128}$/.test(String(data.password))
+        ) {
+          toast.error(
+            "Password must be 8–128 characters and include at least one letter and one number"
+          );
+          return;
+        }
         await addUser.mutateAsync(data);
         toast.success("User added successfully");
       }

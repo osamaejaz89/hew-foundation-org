@@ -1,6 +1,7 @@
 import "./navbar.scss";
 import { useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
+import { logoutFromServer } from "../../services/apiClient";
 
 const Navbar = () => {
   const navigate = useNavigate();
@@ -33,8 +34,13 @@ const Navbar = () => {
     return () => window.removeEventListener('storage', getUserData);
   }, []);
 
-  const handleLogout = () => {
-    localStorage.clear(); // Clear all storage
+  const handleLogout = async () => {
+    try {
+      await logoutFromServer();
+    } catch {
+      // continue clearing local session
+    }
+    localStorage.clear();
     navigate("/login");
   };
 

@@ -1,13 +1,36 @@
 import { useNavigate } from "react-router-dom";
 import { useApiMutation } from "../../hooks/useApi";
 
-// Custom hook for login
+type LoginResponse = {
+  token: string;
+  refreshToken?: string;
+  user?: {
+    name?: string;
+    email?: string;
+    type?: string;
+    role?: string;
+    _id?: string;
+  };
+};
+
+// Custom hook for admin login
 export const useLogin = () => {
   const navigate = useNavigate();
-  return useApiMutation<{ token: string }>("user/login", {
+  return useApiMutation<LoginResponse>("user/admin-login", {
     onSuccess: (data) => {
-      // You can save the token or perform other actions here
       localStorage.setItem("authToken", data.token);
+      if (data.refreshToken) {
+        localStorage.setItem("refreshToken", data.refreshToken);
+      }
+      if (data.user) {
+        localStorage.setItem(
+          "user",
+          JSON.stringify({
+            ...data.user,
+            role: data.user.type || data.user.role || "admin",
+          })
+        );
+      }
       navigate("/home");
     },
   });

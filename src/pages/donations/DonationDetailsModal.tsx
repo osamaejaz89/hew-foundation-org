@@ -12,9 +12,13 @@ import {
     TextField,
 } from "@mui/material";
 import CloseIcon from '@mui/icons-material/Close';
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import ImageModal from "./ImageModal";
 import { Donation } from "../../types/donation";
+import {
+    fetchAuthenticatedBlobUrl,
+    revokeBlobUrl,
+} from "../../utils/authMedia";
 
 interface DonationDetailsModalProps {
     open: boolean;
@@ -38,6 +42,36 @@ const DonationDetailsModal = ({
     onRemarksChange
 }: DonationDetailsModalProps) => {
     const [imageModalOpen, setImageModalOpen] = useState(false);
+    const [receiptBlobUrl, setReceiptBlobUrl] = useState<string | null>(null);
+
+    useEffect(() => {
+        let active = true;
+        const loadReceipt = async () => {
+            revokeBlobUrl(receiptBlobUrl);
+            setReceiptBlobUrl(null);
+            if (!donation?.receiptUrl) return;
+            try {
+                const blobUrl = await fetchAuthenticatedBlobUrl(
+                    donation.receiptUrl,
+                    "image/jpeg"
+                );
+                if (active) setReceiptBlobUrl(blobUrl);
+            } catch (error) {
+                console.error("Failed to load donation receipt:", error);
+            }
+        };
+        void loadReceipt();
+        return () => {
+            active = false;
+        };
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [donation?.receiptUrl, donation?._id]);
+
+    useEffect(() => {
+        return () => {
+            revokeBlobUrl(receiptBlobUrl);
+        };
+    }, [receiptBlobUrl]);
 
     if (!donation) return null;
 
@@ -218,17 +252,23 @@ const DonationDetailsModal = ({
                                     }}
                                     onClick={() => setImageModalOpen(true)}
                                 >
-                                    <img
-                                        src={donation?.receiptUrl}
-                                        alt="Receipt"
-                                        style={{
-                                            maxWidth: '100%',
-                                            maxHeight: 200,
-                                            objectFit: 'cover',
-                                            borderRadius: 8,
-                                            border: '1px solid #e0e0e0'
-                                        }}
-                                    />
+                                    {receiptBlobUrl ? (
+                                        <img
+                                            src={receiptBlobUrl}
+                                            alt="Receipt"
+                                            style={{
+                                                maxWidth: '100%',
+                                                maxHeight: 200,
+                                                objectFit: 'cover',
+                                                borderRadius: 8,
+                                                border: '1px solid #e0e0e0'
+                                            }}
+                                        />
+                                    ) : (
+                                        <Typography variant="body2" color="text.secondary">
+                                            Loading receipt…
+                                        </Typography>
+                                    )}
                                 </Box>
                             </Grid>
                         )}
@@ -301,7 +341,7 @@ const DonationDetailsModal = ({
             <ImageModal
                 open={imageModalOpen}
                 onClose={() => setImageModalOpen(false)}
-                imageUrl={donation?.receiptUrl || ''}
+                imageUrl={receiptBlobUrl || ''}
             />
         </>
     );

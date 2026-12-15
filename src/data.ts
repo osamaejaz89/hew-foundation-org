@@ -69,20 +69,7 @@ export const menu = [
         id: 1,
         title: "Jobs",
         icon: "work",
-        nestedItems: [
-          {
-            id: 1,
-            title: "All Jobs",
-            url: "/jobs",
-            icon: "list",
-          },
-          {
-            id: 2,
-            title: "Job Applications",
-            url: "/admin/job-applications",
-            icon: "assignment",
-          },
-        ],
+        url: "/jobs",
       },
       {
         id: 2,

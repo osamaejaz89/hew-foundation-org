@@ -191,7 +191,7 @@ export const toggleJobFeature = async (
   jobId: string,
   data: { isFeatured: boolean }
 ) => {
-  return apiClient.patch(`/jobs/${jobId}/feature`, data);
+  return apiClient.patch(`/admin/jobs/${jobId}/feature`, data);
 };
 
 export const createJob = async (jobData: any) => {
@@ -370,8 +370,8 @@ export const getJobApplicationDetails = async (
   id: string
 ): Promise<JobApplication> => {
   try {
-    const response = await axios.get<{ data: JobApplication[] }>(
-      `${API_BASE_URL}/admin/job-applications?jobId=${id}`,
+    const response = await axios.get<{ data: JobApplication }>(
+      `${API_BASE_URL}/admin/job-applications/${id}`,
       {
         headers: {
           ...getAuthHeader(),
@@ -379,8 +379,7 @@ export const getJobApplicationDetails = async (
         },
       }
     );
-    console.log("response", response.data);
-    return response.data.data[0];
+    return response.data.data;
   } catch (error) {
     return handleApiError(error);
   }
@@ -406,6 +405,46 @@ export const updateJobApplicationStatus = async (
   } catch (error) {
     return handleApiError(error);
   }
+};
+
+/** Download resume with Bearer auth (public /uploads/resumes is disabled). */
+export const downloadJobApplicationResume = async (
+  applicationId: string,
+  _resumeUrl?: string
+): Promise<void> => {
+  const token = localStorage.getItem("authToken");
+  if (!token) {
+    throw new Error("Not authenticated");
+  }
+
+  // Always use authenticated resume endpoint (static /uploads/resumes is gated)
+  const url = `${API_BASE_URL}/job-applications/${applicationId}/resume`;
+
+  const response = await axios.get(url, {
+    responseType: "blob",
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  const contentType =
+    response.headers?.["content-type"] || "application/pdf";
+  const blob =
+    response.data instanceof Blob
+      ? response.data
+      : new Blob([response.data], { type: contentType });
+  const objectUrl = URL.createObjectURL(blob);
+  const opened = window.open(objectUrl, "_blank", "noopener,noreferrer");
+  if (!opened) {
+    // Popup blocked — force download instead
+    const link = document.createElement("a");
+    link.href = objectUrl;
+    link.download = `resume-${applicationId}.pdf`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+  }
+  setTimeout(() => URL.revokeObjectURL(objectUrl), 60_000);
 };
 
 // Scholarships
@@ -457,7 +496,7 @@ export const getScholarshipApplications = async (
 
 export const updateScholarshipApplicationStatus = async (
   id: string,
-  data: { status: string }
+  data: { status: string; scholarshipId?: string }
 ) => {
   return apiClient.patch(
     `/admin/scholarships/applications/${id}/status`,

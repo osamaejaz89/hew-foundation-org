@@ -1,5 +1,4 @@
 import { useMutation } from '@tanstack/react-query';
-import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { apiRequest } from './useApi';
 
@@ -21,31 +20,24 @@ interface LoginResponse {
 }
 
 export const useLogin = () => {
-  const navigate = useNavigate();
-
   return useMutation({
     mutationFn: async (credentials: LoginCredentials) => {
-      const response = await apiRequest<LoginResponse>('/auth/login', 'POST', credentials);
-      console.log('Login Response:', response);
-      return response;
+      return apiRequest<LoginResponse>('user/admin-login', 'POST', credentials);
     },
     onSuccess: (response) => {
       try {
-        // Store tokens
         localStorage.setItem('authToken', response.token);
-        
-        // Create user object with exact structure needed for navbar
+        if (response.refreshToken) {
+          localStorage.setItem('refreshToken', response.refreshToken);
+        }
+
         const userToStore = {
           name: response.user.name || 'Admin',
-          role: response.user.type || 'Administrator'
+          role: response.user.type || 'Administrator',
         };
-        
-        // Store user data
+
         localStorage.setItem('user', JSON.stringify(userToStore));
-        
-        // Force a page reload to ensure all components update
         window.location.href = '/home';
-        
         toast.success('Login successful!');
       } catch (error) {
         console.error('Storage error:', error);
@@ -54,7 +46,7 @@ export const useLogin = () => {
     },
     onError: (error: any) => {
       console.error('Login error:', error);
-      toast.error(error.response?.data?.message || 'Login failed');
+      toast.error(error.message || 'Login failed');
     },
   });
-}; 
+};
