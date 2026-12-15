@@ -45,8 +45,8 @@ import {
   Edit as EditIcon,
   Visibility as VisibilityIcon,
   School as SchoolIcon,
-  CheckCircleOutline as ActiveIcon,
-  PeopleOutline as PeopleIcon,
+  CheckCircleOutlined as ActiveIcon,
+  PeopleOutlined as PeopleIcon,
   LockOpen as OpenIcon,
   Refresh as RefreshIcon,
 } from '@mui/icons-material';
